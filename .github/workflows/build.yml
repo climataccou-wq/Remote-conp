@@ -52,8 +52,8 @@ jobs:
         working-directory: edinyj-pult/android
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug --console=plain > build.log 2>&1
-          code=$?
+          code=0
+          ./gradlew assembleDebug --console=plain > build.log 2>&1 || code=$?
           if [ $code -ne 0 ]; then
             echo "=========== ПРИЧИНА ОШИБКИ ==========="
             grep -B2 -A15 "What went wrong" build.log || tail -n 40 build.log
